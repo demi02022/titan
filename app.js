@@ -861,7 +861,9 @@ function renderQuestion() {
     ? "위험합니다. 거인이 거의 따라잡았습니다. 다음 문제는 신중하게 고르세요."
     : "정답을 고르면 자동으로 다음 문제로 넘어갑니다.";
   feedback.className = "feedback";
-  options.innerHTML = "";
+  while (options.firstChild) {
+    options.removeChild(options.firstChild);
+  }
 
   question.options.forEach((option, index) => {
     const button = document.createElement("button");
@@ -870,6 +872,7 @@ function renderQuestion() {
 
     button.type = "button";
     button.className = "option-button";
+    button.disabled = false;
     button.dataset.option = option;
     button.addEventListener("click", () => handleAnswer(option));
 
