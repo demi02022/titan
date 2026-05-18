@@ -861,9 +861,10 @@ function renderQuestion() {
     ? "위험합니다. 거인이 거의 따라잡았습니다. 다음 문제는 신중하게 고르세요."
     : "정답을 고르면 자동으로 다음 문제로 넘어갑니다.";
   feedback.className = "feedback";
-  while (options.firstChild) {
-    options.removeChild(options.firstChild);
-  }
+  options.innerHTML = "";
+
+  // iOS Safari 렌더링 버그 방지: 빈 상태를 강제로 한 프레임 그린 후 버튼 생성
+  const fragment = document.createDocumentFragment();
 
   question.options.forEach((option, index) => {
     const button = document.createElement("button");
@@ -871,8 +872,8 @@ function renderQuestion() {
     const text = document.createElement("span");
 
     button.type = "button";
-    button.className = "option-button";
-    button.disabled = false;
+    button.setAttribute("class", "option-button");
+    button.removeAttribute("disabled");
     button.dataset.option = option;
     button.addEventListener("click", () => handleAnswer(option));
 
@@ -883,7 +884,11 @@ function renderQuestion() {
     text.textContent = option;
 
     button.append(badge, text);
-    options.append(button);
+    fragment.append(button);
+  });
+
+  requestAnimationFrame(() => {
+    options.append(fragment);
   });
 }
 
