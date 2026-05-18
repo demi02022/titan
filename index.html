@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#140d0f">
+  <title>진격의 거인 퀴즈</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140d0f'/%3E%3Cpath d='M18 50V14h8v36zm20 0V14h8v36zM18 18h28v8H18z' fill='%23ff7f66'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140d0f'/%3E%3Cpath d='M18 50V14h8v36zm20 0V14h8v36zM18 18h28v8H18z' fill='%23ff7f66'/%3E%3C/svg%3E">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="styles.css?v=28">
+</head>
+<body>
+  <div id="screen-fx" class="screen-fx" aria-hidden="true">
+    <div class="screen-fx-flash"></div>
+    <div class="screen-fx-vignette"></div>
+    <div class="screen-fx-sparks"></div>
+    <img class="screen-fx-emblem" src="assets/emblem.png?v=3" alt="">
+  </div>
+
+  <main class="app-shell">
+    <header class="intro">
+      <p class="eyebrow">Attack on Titan Quiz</p>
+      <h1>
+        <span>진격의 거인</span>
+        <span>퀴즈</span>
+      </h1>
+      <p class="intro-copy">난이도만 고르면 바로 시작됩니다.</p>
+      <img class="intro-emblem" src="assets/emblem.png?v=3" alt="" aria-hidden="true">
+      <p class="hero-kicker">벽 너머를 향한 기억이 남아 있다면, 지금 바로 선택하세요.</p>
+    </header>
+
+    <section class="selection-stage">
+      <div class="section-heading">
+        <p class="eyebrow">Choose Your Wall</p>
+        <h2>세 개의 성벽 중 하나를 고르면 바로 전장으로 들어갑니다.</h2>
+        <p class="section-copy">성벽의 이름을 고르고, 당신이 얼마나 기억하고 있는지 확인해보세요.</p>
+      </div>
+      <div class="difficulty-picker" aria-label="퀴즈 난이도 선택">
+        <button class="difficulty-option" type="button" data-mode="maria">
+          <span class="difficulty-label">입문</span>
+          <strong>월 마리아</strong>
+          <small>가볍게 풀기</small>
+        </button>
+        <button class="difficulty-option" type="button" data-mode="rose">
+          <span class="difficulty-label">중급</span>
+          <strong>월 로제</strong>
+          <small>정체와 왕정</small>
+        </button>
+        <button class="difficulty-option" type="button" data-mode="sina">
+          <span class="difficulty-label">심화</span>
+          <strong>월 시나</strong>
+          <small>마레와 최종전</small>
+        </button>
+      </div>
+
+      <section id="idle-panel" class="panel idle-panel">
+        <p>난이도를 고르면 곧바로 10문제가 랜덤으로 출제됩니다.</p>
+      </section>
+    </section>
+
+    <section class="experience-stage">
+      <section id="quiz-panel" class="panel quiz-panel is-hidden" aria-live="polite">
+        <div class="quiz-meta">
+          <p id="mode-label" class="mode-label">월 마리아</p>
+          <div class="meta-row">
+            <span id="progress-label">1 / 10</span>
+            <span id="wrong-label" class="wrong-label">오답 0 / 5</span>
+            <span id="score-label">0점</span>
+          </div>
+        </div>
+
+        <div class="chase-wrapper" aria-hidden="true">
+          <div id="chase-scene" class="chase-scene">
+            <div id="scout-runner" class="scout-runner"></div>
+            <div id="titan-chaser" class="titan-chaser"></div>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+
+        <div id="options" class="options"></div>
+
+        <div id="feedback-visual" class="feedback-visual" aria-hidden="true"></div>
+        <p id="feedback" class="feedback"></p>
+      </section>
+
+      <section id="result-panel" class="panel result-panel is-hidden">
+        <p class="eyebrow">Result</p>
+        <h2 id="result-title">조사병단 수료</h2>
+        <div id="result-visual" class="result-visual" aria-hidden="true"></div>
+        <p id="result-copy" class="result-copy"></p>
+        <div class="result-stats">
+          <span id="result-score">0 / 10</span>
+          <span id="result-percent">0%</span>
+        </div>
+        <div class="result-actions">
+          <button id="share-result-button" class="result-share-button" type="button">
+            점수 공유하기
+          </button>
+          <p id="share-status" class="share-status" aria-live="polite"></p>
+        </div>
+        <p class="result-hint">다시 하려면 난이도를 다시 선택하세요.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js?v=20"></script>
+</body>
+</html>
